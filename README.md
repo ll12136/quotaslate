@@ -2,11 +2,13 @@
 
 Turn selected Codex CLI rollout logs into a **support-ready note**, without sharing your prompts, repository paths, account IDs or source code.
 
-[**Download the single HTML file**](https://github.com/ll12136/quotaslate/releases/latest/download/QuotaSlate.html) · [How the counts work](#accounting-rules) · [中文说明](#中文使用)
+[**Try the sample in your browser**](https://quotaslate.neonhyssop256.chatgpt.site/tool#en) · [Download the offline HTML](https://github.com/ll12136/quotaslate/releases/latest/download/QuotaSlate.html) · [Field guide & support template](https://quotaslate.neonhyssop256.chatgpt.site/field-guide#en) · [中文说明](#中文使用)
 
 ![Synthetic example showing the five-minute activity spike and an English support note](preview.png)
 
 You notice a quota jump. Was it a long request, repeated work, a cache change, or activity on another device? QuotaSlate shows what your **local records** can establish and leaves the rest as questions for support. It is not a billing calculator or a tool for obtaining refunds.
+
+**A 30-second check:** open the example, choose **Find peak 5 min**, then enable **Hide exact dates and times**. The note should show **207,545** tokens and no timestamps. Nothing is submitted. For real logs, download the HTML and open it offline if you prefer not to trust a hosted page.
 
 ## Codex CLI
 
@@ -33,12 +35,18 @@ Check the SHA-256 against **SHA256SUMS.txt** on the release. For an optional syn
 
 ## Access and scope
 
-The analyzer, full export and verification harness are free to use. A separate optional **Casebook** report-comparison utility is being tested at a proposed **US$5 one-time** price. No payment or sign-up is required for the analyzer. This repository is source-visible, not an open-source license grant. You may download and run the analyzer free of charge for your own personal or internal work. No rights to resell, relicense, or redistribute the software are granted here.
+The analyzer, full export and verification harness are free to use. No payment or sign-up is required. If you need to compare multiple reports, [try the synthetic Casebook example](https://quotaslate.neonhyssop256.chatgpt.site/casebook-sample#en). Select the third row to see why overlapping time ranges cannot safely be added. The separate offline personal edition imports your own JSON reports. [Request details of the proposed US$5 one-time offer](https://quotaslate.neonhyssop256.chatgpt.site/?ref=github#casebook). This is an inquiry, not a checkout or subscription.
+
+This repository is source-visible, not an open-source license grant. You may download and run the analyzer free of charge for your own personal or internal work. No rights to resell, relicense, or redistribute the software are granted here.
 
 For bugs, use a **synthetic** reproduction with invented fields only. Please do not include real logs, screenshots of account pages, credentials, emails or full paths. This independent project is not affiliated with OpenAI. Developed with AI assistance.
 
 ## 中文使用
 
+[在线体验模拟数据](https://quotaslate.neonhyssop256.chatgpt.site/tool#zh) · [额度核对指南与客服模板](https://quotaslate.neonhyssop256.chatgpt.site/field-guide#zh) · [多份报告对比示例](https://quotaslate.neonhyssop256.chatgpt.site/casebook-sample#zh)
+
+![QuotaSlate 中文界面；用量、时间和余额全部是模拟数据](preview-zh.png)
+
 下载 [QuotaSlate.html](https://github.com/ll12136/quotaslate/releases/latest/download/QuotaSlate.html)，直接双击，点右上角“中文”。先看到模拟示例，再点“选择日志”，进入 `%USERPROFILE%\.codex\sessions` 下对应的年月日目录，选择同一账号的一个或多个 `rollout-*.jsonl`。点“定位最高 5 分钟”，核对报告后导出。可以勾选“导出时隐藏具体日期和时间”。
 
-免费版本不要求注册、登录或联网分析。只凭本地日志不能认定平台多扣，也不能推算退款金额。不要上传真实对话或账号文件。可选的多份核对单比较工具与免费版分开；本仓库不收款。
+免费版本不要求注册、登录或联网分析。只凭本地日志不能认定平台多扣，也不能推算退款金额。不要上传真实对话或账号文件。可选的 Casebook 个人版支持离线比较和归档多份报告，[可在官网索取 5 美元买断版的信息](https://quotaslate.neonhyssop256.chatgpt.site/?lang=zh&ref=github#casebook)。目前是询价，不会扣款。
