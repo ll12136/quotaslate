@@ -2,7 +2,7 @@
 
 Turn selected Codex CLI rollout logs into a **support-ready note**, without sharing your prompts, repository paths, account IDs or source code.
 
-[**Try the sample in your browser**](https://quotaslate.neonhyssop256.chatgpt.site/tool#en) · [Download the offline HTML](https://github.com/ll12136/quotaslate/releases/latest/download/QuotaSlate.html) · [Field guide & support template](https://quotaslate.neonhyssop256.chatgpt.site/field-guide#en) · [中文说明](#中文使用)
+[**Try the sample in your browser**](https://quotaslate.neonhyssop256.chatgpt.site/tool#en) · [Download the offline HTML](https://github.com/ll12136/quotaslate/releases/latest/download/QuotaSlate.html) · [Install the Codex skill](#install-in-codex) · [Field guide & support template](https://quotaslate.neonhyssop256.chatgpt.site/field-guide#en) · [中文说明](#中文使用)
 
 ![Synthetic example showing the five-minute activity spike and an English support note](preview.png)
 
@@ -23,7 +23,21 @@ The report includes cached vs. uncached input, output, a rolling peak, same-wind
 
 Want a quick summary without opening a browser or pasting a rollout into a chat? [Inspect the QuotaSlate skill](skills/quotaslate) or [download its ZIP](https://github.com/ll12136/quotaslate/releases/download/skill-v1.0.0/quotaslate-skill.zip). It uses the same parser as the HTML file. The skill is optional; nothing runs on a schedule. Node.js 22+ is required for these commands, but **not** for the HTML analyzer.
 
-From this repository, check the synthetic example before selecting real data:
+### Install in Codex
+
+Review the [versioned skill folder](https://github.com/ll12136/quotaslate/tree/skill-v1.0.0/skills/quotaslate) first. For a user-level install, paste this into **Codex**, not a terminal:
+
+```text
+$skill-installer install https://github.com/ll12136/quotaslate/tree/skill-v1.0.0/skills/quotaslate
+```
+
+In a fresh session, try `$quotaslate Run only the built-in sample`. Expect **508,375** total, a **207,545** peak and no dates. This test doesn't read your history. The tagged folder was checked with the Codex installer in an empty temporary home: Codex listed the skill as enabled, and its three files matched the release ZIP.
+
+For a **project-only** install instead, extract the ZIP and place its single `quotaslate` folder in the project's `.agents/skills/` directory. Do not overwrite an existing folder. To remove the skill, move only the folder you installed outside that skills directory. Numeric summaries can enter your agent's context. Use the standalone HTML if you want no model involved.
+
+### Run without an agent
+
+From a checkout of this repository, check the synthetic example before selecting real data:
 
 ```sh
 node skills/quotaslate/scripts/report.mjs --sample
@@ -32,7 +46,7 @@ node verify-skill.mjs
 
 For a single-account history, `node skills/quotaslate/scripts/report.mjs --hours 5` returns a small aggregate for the last five hours. It checks relevant dated session folders and one adjacent UTC day on each side. Older ongoing sessions, archived histories, cloud work and other devices may be missing. For a specific incident, pass `--file "path/to/rollout-example.jsonl"` for each chosen rollout instead. Cap: 200 files and 512 MiB. Default output omits the dates. Add `--include-times` to include the interval and `--out review.json` to save a new file. Existing reports are not overwritten.
 
-To use in Codex, inspect the ZIP, then place its single `quotaslate` folder in the project's `.agents/skills/` directory. Start a fresh session in that project and try `$quotaslate Run only the built-in sample`. The expected total is **508,375**. The script does not send data anywhere. When used inside a coding agent, the **numeric summary** may become part of that agent's context. Use the standalone analyzer if you want no model involved.
+If you downloaded just the [skill ZIP](https://github.com/ll12136/quotaslate/releases/tag/skill-v1.0.0), run `node quotaslate/scripts/report.mjs --sample` from the extracted folder. No package installation or API key is needed.
 
 ## Privacy and verification
 
@@ -57,6 +71,8 @@ This repository is source-visible, not an open-source license grant. You may dow
 For bugs, use a **synthetic** reproduction with invented fields only. Please do not include real logs, screenshots of account pages, credentials, emails or full paths. This independent project is not affiliated with OpenAI. Developed with AI assistance.
 
 ## 中文使用
+
+要让 Codex 直接运行示例，可先检查[固定版本的技能目录](https://github.com/ll12136/quotaslate/tree/skill-v1.0.0/skills/quotaslate)，再把[安装指令](#install-in-codex)粘贴到 Codex 对话框，**不是终端**。这会安装到当前用户的技能目录。如果仅限一个项目，请用下方 ZIP 方式，二选一即可。免费 HTML 不依赖 Skill。
 
 [在线体验模拟数据](https://quotaslate.neonhyssop256.chatgpt.site/tool#zh) · [额度核对指南与客服模板](https://quotaslate.neonhyssop256.chatgpt.site/field-guide#zh) · [多份报告对比示例](https://quotaslate.neonhyssop256.chatgpt.site/casebook-sample#zh)
 
