@@ -19,6 +19,21 @@ You notice a quota jump. Was it a long request, repeated work, a cache change, o
 
 The report includes cached vs. uncached input, output, a rolling peak, same-window limit snapshots when available, and repeated-tool indicators. It can be written in English or Simplified Chinese. The interface language can also be switched independently.
 
+## Optional Codex skill and local CLI
+
+Want a quick summary without opening a browser or pasting a rollout into a chat? [Inspect the QuotaSlate skill](skills/quotaslate) or [download its ZIP](https://github.com/ll12136/quotaslate/releases/download/skill-v1.0.0/quotaslate-skill.zip). It uses the same parser as the HTML file. The skill is optional; nothing runs on a schedule. Node.js 22+ is required for these commands, but **not** for the HTML analyzer.
+
+From this repository, check the synthetic example before selecting real data:
+
+```sh
+node skills/quotaslate/scripts/report.mjs --sample
+node verify-skill.mjs
+```
+
+For a single-account history, `node skills/quotaslate/scripts/report.mjs --hours 5` returns a small aggregate for the last five hours. It checks relevant dated session folders and one adjacent UTC day on each side. Older ongoing sessions, archived histories, cloud work and other devices may be missing. For a specific incident, pass `--file "path/to/rollout-example.jsonl"` for each chosen rollout instead. Cap: 200 files and 512 MiB. Default output omits the dates. Add `--include-times` to include the interval and `--out review.json` to save a new file. Existing reports are not overwritten.
+
+To use in Codex, inspect the ZIP, then place its single `quotaslate` folder in the project's `.agents/skills/` directory. Start a fresh session in that project and try `$quotaslate Run only the built-in sample`. The expected total is **508,375**. The script does not send data anywhere. When used inside a coding agent, the **numeric summary** may become part of that agent's context. Use the standalone analyzer if you want no model involved.
+
 ## Privacy and verification
 
 The downloadable tool is a single inspectable HTML file with an embedded Web Worker, no third-party scripts, no persistent browser storage, and a Content Security Policy that blocks network connections. External documentation and product links open only after a click. The *download website* and GitHub can process normal web requests; offline analysis does not require either. You can disconnect before opening the file.
@@ -50,3 +65,5 @@ For bugs, use a **synthetic** reproduction with invented fields only. Please do 
 下载 [QuotaSlate.html](https://github.com/ll12136/quotaslate/releases/latest/download/QuotaSlate.html)，直接双击，点右上角“中文”。先看到模拟示例，再点“选择日志”，进入 `%USERPROFILE%\.codex\sessions` 下对应的年月日目录，选择同一账号的一个或多个 `rollout-*.jsonl`。点“定位最高 5 分钟”，核对报告后导出。可以勾选“导出时隐藏具体日期和时间”。
 
 免费版本不要求注册、登录或联网分析。只凭本地日志不能认定平台多扣，也不能推算退款金额。不要上传真实对话或账号文件。可选的 Casebook 个人版支持离线比较和归档多份报告，[可在官网索取 5 美元买断版的信息](https://quotaslate.neonhyssop256.chatgpt.site/?lang=zh&ref=github#casebook)。目前是询价，不会扣款。
+
+不想找文件时，也可以使用[可选 Skill](skills/quotaslate)，需要 Node.js 22 或更高版本。解压后把 `quotaslate` 文件夹放到项目的 `.agents/skills/`，开新会话输入 `$quotaslate 只跑内置示例`，合计应为 508,375。核对本人单一账号的本机记录时，可输入 `$quotaslate 只汇总最近五小时，隐藏具体时间`。脚本只返回汇总，汇总数字会进入会话；若连数字也不想交给模型，请直接使用离线 HTML。

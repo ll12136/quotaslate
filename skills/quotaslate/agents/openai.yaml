@@ -1,0 +1,4 @@
+interface:
+  display_name: "QuotaSlate"
+  short_description: "Summarize a local Codex usage spike safely"
+  default_prompt: "Use $quotaslate to summarize the last five hours of my local Codex usage without showing raw session text."
