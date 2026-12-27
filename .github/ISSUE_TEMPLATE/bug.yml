@@ -1,0 +1,26 @@
+name: Report a parsing or display problem
+description: Use made-up data only. Never paste real logs or account information.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "Public issue: never share actual JSONL logs, account names, IDs, paths, prompts, or screenshots of your billing page."
+  - type: input
+    id: version
+    attributes:
+      label: QuotaSlate version and browser
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction using invented values
+      description: A few made-up numbers or a description is enough.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed result
+    validations:
+      required: true

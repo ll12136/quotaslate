@@ -1,0 +1,33 @@
+// Requires Node >=22. No external service or real Codex session is used.
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+const html=readFileSync(fileURLToPath(new URL('./QuotaSlate.html',import.meta.url)),'utf8');
+assert.match(html,/connect-src 'none'/);
+assert.doesNotMatch(html,/<script[^>]+src=|<iframe|<form\b|navigator\.sendBeacon|XMLHttpRequest|fetch\s*\(|localStorage|WebSocket|indexedDB/i);
+const code=html.split('<script type="text/plain" id="core">')[1].split('</script>')[0];
+const parse=Function('self',code+'\nreturn analyze;')({});
+const row=(minute,type,payload)=>JSON.stringify({timestamp:new Date(1700000000000+minute*60000).toISOString(),type,payload});
+const usage=(n,c=0)=>({input_tokens:n-5,cached_input_tokens:c,output_tokens:5,total_tokens:n});
+const snap=(a,b,i)=>row(i,'event_msg',{type:'token_count',info:{total_token_usage:usage(a),last_token_usage:usage(b)},rate_limits:{primary:{used_percent:i,window_minutes:300,resets_at:1700990000},credits:{has_credits:true,balance:String(10-i)}}});
+const msg=(i,id,n,c=0)=>row(i,'token_usage_record',{response_id:id,usage:usage(n,c),thread_id:'private-thread-x'});
+const header=row(0,'session_meta',{id:'private-thread-x',cwd:'private-path-x'});
+const sample=[header,msg(1,'rid-1',20005,18000),snap(20005,20005,1),msg(2,'rid-2',12005,0),snap(32010,12005,2),
+ ...[1,2,3].map(i=>row(2+i/10,'response_item',{type:'function_call',arguments:'private-arg-x',name:'private-action-x',call_id:'tool-'+i}))];
+const file=lines=>new Blob([lines.join('\n')]);
+const run=async (...a)=>parse(a.map(file),()=>{});
+const first=await run(sample,sample);
+assert.equal(first.ev.length,2);assert.equal(first.ev[0][4]+first.ev[1][4],32010);
+assert.equal(first.flags.modern,2);assert.equal(first.flags.mirror,2);assert.equal(first.ev[1][5],1);
+assert.equal(first.rep.length,1);assert.equal(first.q.length,2);assert.equal(first.bal.length,2);assert.equal(first.flags.duplicate,4);
+assert.doesNotMatch(JSON.stringify(first),/private-|rid-1|tool-3/);
+const legacy=await run([header,snap(250,100,1),snap(250,100,2),snap(350,100,3),snap(70,70,4),snap(110,40,5),'not-json']);
+assert.deepEqual(legacy.ev.map(r=>r[4]),[100,100,70,40]);assert.equal(legacy.flags.invalid,1);assert.equal(legacy.flags.backward,1);assert.equal(legacy.flags.flat,1);
+const fork=await run([header,row(-5,'token_usage_record',{response_id:'parent-entry',usage:usage(10)}),row(1,'session_meta',{id:'inherited'}),msg(2,'child-id',20)]);
+assert.equal(fork.ev.length,1);assert.equal(fork.ev[0][4],20);assert.equal(fork.flags.inherited,1);
+const hidden=await run([header,'A'.repeat(2200000),msg(1,'record',500),msg(2,'record',999)]);
+assert.equal(hidden.ev.length,1);assert.equal(hidden.flags.oversize,1);assert.equal(hidden.flags.conflict,1);
+const bad=await run([header,row(1,'token_usage_record',{response_id:'e',usage:usage(20,50)})]);assert.equal(bad.ev.length,0);
+console.log('PASS: synthetic records, mirrors, resets, repeats, fork metadata, oversized lines, conflicts and numeric-only worker output.');
+console.log('SHA256:',createHash('sha256').update(html).digest('hex'));

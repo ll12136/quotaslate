@@ -1,0 +1,254 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; worker-src blob:; connect-src 'none'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="description" content="Turn local Codex rollout JSONL into a private, readable usage report. No sign-in, no uploads, no tracking.">
+<title>QuotaSlate · Codex usage report</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f4f5;color:#162832;font:16px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",Arial,sans-serif;--green:#0c544d;--dim:#536970;--edge:#d6e0e0;--mint:#c9f4a6}main{max-width:1216px;margin:auto;padding:23px 34px 46px}header,.row,.brand,.tools,.drop,.actions,.stat,.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-size:22px;letter-spacing:-.9px;font-weight:750;gap:10px}.brand svg{width:36px;height:36px}.tools,.actions{justify-content:flex-start;gap:8px}button,select,input,a.btn{font:inherit;font-size:14px;background:white;color:inherit;padding:10px 14px;border-radius:9px;border:1px solid #c6d2d5;cursor:pointer;text-decoration:none;min-width:0}button:hover,a.btn:hover{border-color:#0e7968;color:#0c5544;background:#ecf8f2}button.primary{background:var(--green);border-color:var(--green);color:white;font-weight:650}button.primary:hover{background:#106b60}button:disabled{opacity:.45;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #3783cb;outline-offset:3px}select{appearance:none;padding-right:34px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' stroke='%23455f5c' stroke-width='1.7' fill='none'/%3E%3C/svg%3E") no-repeat right 13px center/11px}small,.sub,footer{font-size:14px;color:var(--dim)}h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,3.2vw,39px);letter-spacing:-1.35px;line-height:1.13;font-weight:700}h2{font-size:18px;letter-spacing:-.3px}p{margin-top:6px}.drop{background:#0b3c38;color:white;padding:28px 31px;border-radius:18px;margin-top:20px}.drop p{color:#d1e6df;font-size:15px;max-width:620px;margin-top:9px}.drop button{font-size:15px;background:#164f48;border-color:#5a827b;color:white}.drop button.primary{background:var(--mint);color:#153d32;border-color:var(--mint)}.drop button:hover{filter:brightness(1.13)}.drop.over{outline:4px solid #64be9e}.tag{color:#1a6d56;font-size:14px;font-weight:600}.path{margin:10px 2px 14px;font-size:14px;overflow-wrap:anywhere}details summary{cursor:pointer;font-weight:600}.path details{padding:4px 0}.path code{background:#e4eae9;padding:1px 4px}.banner{border:1px solid #eedcaa;background:#fff6d9;color:#795408;border-radius:9px;padding:10px 16px;margin:15px 0;font-size:14px}.banner.ok{background:#e0f4ea;color:#10533f;border-color:#b6dfc8}.scope{margin:18px 0 12px}.scope b{font-size:15px;display:block}.scope #scope{font-size:13px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:12px 0 15px}.card,article,.method{background:white;border:1px solid var(--edge);border-radius:15px;padding:20px;min-width:0}.card{padding:16px 19px}.card strong{display:block;font-size:clamp(22px,2.4vw,31px);line-height:1.3;letter-spacing:-.8px;font-weight:680;margin:7px 0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.card:nth-child(1){box-shadow:inset 0 3px #1a8165}.card small:last-child{font-size:13px}.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;align-items:start}.col{display:grid;gap:14px;min-width:0}.plot{height:155px;display:flex;align-items:flex-end;gap:3px;margin:18px 0 7px;background:repeating-linear-gradient(to top,#e8eeee 0 1px,transparent 1px 38px)}.plot button{flex:1;padding:0;min-width:0;min-height:2px;background:#65b89f;border:none;border-radius:4px 4px 1px 1px}.plot .hot{background:#135650}.plot button:hover,.plot button:focus-visible{background:#ce7133}.axis{font-size:12px;font-family:ui-monospace,Consolas,monospace;color:#52676d}.stat{padding:12px 0;border-bottom:1px solid #e4eaeb;gap:4px 12px;font-size:15px}.stat small{flex-basis:100%}.stat b{font-weight:600}.stat:last-child{border:0}.receipt{font:14px/1.55 ui-monospace,Consolas,"Microsoft YaHei",monospace;white-space:pre-wrap;background:#f3f6f6;border-radius:10px;padding:15px;overflow-wrap:anywhere;max-height:475px;overflow:auto}.choice{display:flex;align-items:flex-start;gap:7px;font-size:14px;color:#305d56;margin-top:14px;cursor:pointer}.choice input{margin-top:4px;accent-color:#135850}.method{margin-top:15px}.method p{max-width:100ch;font-size:15px}.method small{display:block;margin-top:10px}.custom{margin:0 0 15px;display:flex;gap:10px;align-items:end;flex-wrap:wrap}.custom label{font-size:14px}.custom input{display:block;margin-top:4px}.actions button{padding:9px 12px}#copymsg{color:#17684f;font-size:14px}.hint{font-size:14px;color:var(--dim);margin-top:11px}footer{margin-top:21px}footer a{color:#125e54}footer p{max-width:92ch}#wait{margin:12px 0;font-weight:650;color:#155746}#wait[hidden], [hidden]{display:none!important}.subtle{font-size:13px;letter-spacing:0;font-weight:400;color:var(--dim)}
+@media(max-width:920px){.grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.drop{padding:23px}main{padding:17px 22px 36px}.tag{display:none}.drop .tools{margin-top:7px}}@media(max-width:540px){main{padding:15px 12px 30px}.brand{font-size:20px}.brand svg{width:30px;height:30px}.subtle{display:none}.card{padding:13px 12px}.card small{font-size:13px}.card strong{font-size:22px}.cards{gap:9px}.drop{padding:20px 17px;margin-top:14px}.drop h1{font-size:28px}.drop button,button,select{font-size:14px;padding:9px 11px}select{padding-right:30px}.plot{gap:2px}.axis{font-size:11px}article{padding:15px}.tools{gap:7px}.receipt{font-size:13px}.custom input{max-width:100%}.scope b{font-size:14px}}
+@media print{main{padding:0}body{background:#fff}.drop,.path,.scope,.cards,.col,.method,.actions,.tools,select,header,footer,.choice,.hint,#copymsg,.custom,.topline,#wait{display:none!important}.grid{display:block}article{padding:0;border:none}.receipt{background:white;font:12pt/1.5 Arial,sans-serif;max-height:none;overflow:visible}.banner.ok{display:none}.banner{font-size:12pt}}
+</style></head><body><main>
+<header><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0b4640"/><path d="M9 27V17M16 27V10M23 27V20M30 27V14" stroke="#d2f8aa" stroke-width="4" stroke-linecap="round"/></svg> QuotaSlate <span class="subtle">1.1</span></div>
+<div class="tools"><span class="tag" data-t="On-device only · No uploads|本机计算 · 不上传"></span><button id="clear" data-t="Clear|清空"></button><button id="locale">中文</button></div></header>
+<section class="drop" id="drop"><div><h1 data-t="Where did my quota go?|这段额度花在哪儿？"></h1><p data-t="Choose Codex rollout JSONL files from one account. Review the busiest five minutes and prepare a support note.|拖入同一个账号的 Codex rollout JSONL，找出用量最高的五分钟，生成客服核对单。"></p></div><div class="tools"><button id="pick" class="primary" data-t="Choose logs|选择日志"></button><button id="demo" data-t="Try sample|查看示例"></button></div></section>
+<input id="files" type="file" accept=".jsonl,.ndjson" multiple hidden>
+<div class="path"><details><summary data-t="Where are my Codex logs?|去哪里找 Codex 日志？"></summary><p>Windows: <code>%USERPROFILE%\.codex\sessions</code>　 macOS / Linux: <code>~/.codex/sessions</code></p><p data-t="If CODEX_HOME is set, open its sessions folder. Select rollout-*.jsonl by date. A new selection replaces the current batch. Do not import auth.json or combine accounts.|自定义了 CODEX_HOME 时，打开其中的 sessions。按日期选择 rollout-*.jsonl，再次选择会替换这一批。不要选择 auth.json 或混入其他账号。"></p></details></div>
+<div id="wait" role="status" hidden></div><div id="banner" class="banner" role="status"></div>
+<div id="results" hidden><div class="row scope"><div><b id="when"></b><small id="scope"></small></div><div class="tools"><select id="range" aria-label="Time range / 时段"><option value="all" data-t="All activity|全部记录"></option><option value="15" data-t="Last 15 minutes|末尾 15 分钟"></option><option value="60" data-t="Last hour|末尾 1 小时"></option><option value="300" data-t="Last 5 hours|末尾 5 小时"></option><option value="peak" data-t="Peak interval|高峰区间"></option><option value="custom" data-t="Custom|自定义时段"></option></select><button id="peak" data-t="Find peak 5 min|定位最高 5 分钟"></button></div></div>
+<div class="custom" id="custom" hidden><label><span data-t="From · local time|本地起点"></span><input id="from" type="datetime-local" step="1"></label><label><span data-t="Through · local time|本地终点"></span><input id="to" type="datetime-local" step="1"></label><button id="apply" data-t="Apply|应用时段"></button></div>
+<div class="cards" id="cards"></div><section class="grid"><div class="col"><article><div class="row"><h2 data-t="Token activity|Token 活动"></h2><small data-t="Select a bar to inspect|点柱形查看区间"></small></div><div class="plot" id="plot"></div><div class="row axis" id="axis"></div><p class="hint" id="info"></p></article><article><h2 data-t="Signals worth checking|值得核对的信号"></h2><div id="signals"></div></article></div>
+<article><div class="topline"><h2 data-t="Support note|客服核对单"></h2><select id="language" aria-label="Report language / 报告语言"><option value="en">English</option><option value="zh">简体中文</option></select></div>
+<label class="choice"><input type="checkbox" id="hide"><span data-t="Hide exact dates and times in exports|导出时隐藏具体日期和时间"></span></label>
+<pre class="receipt" id="receipt"></pre><div class="actions"><button id="copy" class="primary" data-t="Copy note|复制全文"></button><button id="txt" data-t="Save TXT|下载 TXT"></button><button id="json">JSON</button><button id="print" data-t="Print|打印"></button></div><p id="copymsg" role="status"></p>
+<p class="hint" data-t="Review before sharing. Exports omit prompts, paths, account IDs, code and tool arguments. JSON adds numeric quality counters. Disable print headers and footers to hide local paths.|分享前先预览。导出不含提示、路径、账号 ID、代码与工具参数，JSON 另含数字质量计数。打印时关闭页眉页脚，避免暴露本机路径。"></p></article></section>
+<details class="method"><summary data-t="How the numbers are calculated|如何统计，哪些结论不能下"></summary><p data-t="We deduplicate token_usage_record by response ID. For a thread with these records we ignore cumulative mirrors. A mixed-version thread may miss older activity. On legacy threads we difference successive totals, skip repeats and use the last observation on counter resets or truncated starts when available. Files with no thread identifier cannot be reliably deduplicated.|优先按响应 ID 去重 token_usage_record。同一线程不再叠加快照，混用版本可能漏掉早期部分。旧格式按累计量差分，跳过重复值；遇到重置和截断首条时优先取 last。无会话 ID 的文件无法可靠跨文件去重。"></p>
+<p data-t="Inputs already include cached inputs. Output includes reasoning. Peak uses (end − 5 min, end]. A cache drop is at least 40 percentage points between large inputs (10k+) within ten minutes. Identical consecutive tool arguments count from the third call within five-minute gaps. These may be normal retries or polling.|输入含缓存，输出含推理。峰值取左开右闭的五分钟滑窗。同线程十分钟内两次大输入（至少 1 万）的缓存命中率下降 40 个百分点才标记。相同工具参数连续出现、相邻间隔不超过五分钟，从第三次计数，可能是正常重试或轮询。"></p>
+<p data-t="Quota snapshots must share a limit type, duration and reset time. We report the largest absolute change between first and last comparable readings. Balances require has_credits. Other devices can affect both. Counts are local evidence, not a server invoice, refund decision or price estimate. Lines over about two million characters are skipped. Reload to clear memory.|只比较类型、时长和重置时间都相同的额度窗，报告首尾差绝对值最大的一组。余额仅比较 has_credits 为真时的观测，其他设备也会影响读数。本机计数不是服务端账单、退款凭据或定价估算。跳过超过约两百万字符的行。刷新清空内存。"></p><small id="audit"></small></details></div>
+<footer><p data-t="Independent of OpenAI. This report is generated locally. No support ticket is sent.|独立工具，与 OpenAI 无隶属关系。报告只在本地生成，不会代发工单。"></p><div class="tools"><a href="https://github.com/ll12136/quotaslate" target="_blank" rel="noreferrer" data-t="Source & checks|源码与校验"></a> · <a href="https://quotaslate.neonhyssop256.chatgpt.site/?ref=tool#casebook" target="_blank" rel="noreferrer" data-t="Compare reports with Casebook|用 Casebook 对比多份报告"></a><small data-t="External links only on click|仅点击时访问外部页面"></small></div></footer></main>
+<script type="text/plain" id="core">'use strict';
+// Worker: retain only bounded numeric observations. Never post log text back.
+const good=n=>Number.isSafeInteger(n)&&n>=0;
+function vec(v){
+ if(!v||!good(v.input_tokens)||!good(v.output_tokens))return null;
+ let a=[v.input_tokens,v.cached_input_tokens??0,v.output_tokens,v.total_tokens??v.input_tokens+v.output_tokens];
+ return a.every(good)&&a[1]<=a[0]&&a[3]===a[0]+a[2]?a:null
+}
+function diff(a,b){return a.map((x,i)=>x-b[i])}
+function eq(a,b){return a&&b&&a.every((x,i)=>x===b[i])}
+async function read(file,handle){
+ let tail='',skip=false,stream=file.stream().pipeThrough(new TextDecoderStream()).getReader(),limit=2*1024*1024;
+ for(;;){let {value,done}=await stream.read();if(done)break;
+  let part=value.split('\n');part[0]=tail+part[0];tail=part.pop();
+  for(let s of part){if(skip){skip=false;continue}if(s.length>limit){handle(null);continue}handle(s)}
+  if(tail.length>limit){if(!skip)handle(null);skip=true;tail=''}
+ }
+ if(tail&&!skip)handle(tail)
+}
+async function analyze(files,progress){
+ const sessions=new Map(),quotas=new Map(),balances=new Map(),ids=new Map(),calls=new Set(),flags={invalid:0,oversize:0,anonymous:0,duplicate:0,flat:0,backward:0,first:0,unattributed:0,noTotal:0,inherited:0,jumps:0,missingCache:0,excluded:0,modern:0,mirror:0,conflict:0,legacy:0};
+ let lines=0,raw=0;
+ for(let f=0;f<files.length;f++){
+  let id='',born=0,partial=false,prevTool='',prevTime=0,chain=0,meta=false,inherited=false;
+  function group(){if(!id){id='anon#'+f;flags.anonymous++}if(!sessions.has(id))sessions.set(id,{snap:[],records:[],repeat:new Set(),seen:new Set()});return sessions.get(id)}
+  await read(files[f],line=>{
+   if(line===null){flags.oversize++;return}
+   if(!line.trim())return;lines++;
+   let o;try{o=JSON.parse(line)}catch{flags.invalid++;return}
+   if(!o||typeof o!=='object'){flags.invalid++;return}
+   const p=o.payload||{},t=Date.parse(o.timestamp);
+   if(o.type==='session_meta'){
+    if(meta){inherited=true;return}
+    meta=true;
+    let s=p.id||p.session_id;id=typeof s==='string'&&s.length<=200&&s?'sid:'+s:'';
+    born=Date.parse(p.timestamp||o.timestamp)||0;
+    partial=!!(p.forked_from_id||p.forked_from||p.source?.subagent||p.parent_thread_id);
+    prevTool='';chain=0;return
+   }
+   if(!Number.isFinite(t)){if(p.type==='token_count'||o.type==='token_usage_record')flags.invalid++;return}
+   if(born&&t<born-1000){if(p.type==='token_count'||o.type==='token_usage_record')flags.inherited++;return}
+   if(o.type==='event_msg'&&p.type==='task_started')inherited=false;
+   if(o.type==='token_usage_record'){
+    let d=vec(p.usage),rid=p.response_id;
+    if(!d||typeof rid!=='string'||!rid||rid.length>512){flags.invalid++;return}
+    if(id.startsWith('sid:')&&p.thread_id&&id!=='sid:'+p.thread_id){flags.inherited++;return}
+    if(!id&&typeof p.thread_id==='string'&&p.thread_id.length<256)id='sid:'+p.thread_id;
+    group().hasRecords=true;
+    if(ids.has(rid)){flags.duplicate++;if(!eq(d,ids.get(rid)))flags.conflict++;return}
+    ids.set(rid,d);flags.modern++;if(p.usage.cached_input_tokens==null)flags.missingCache++;
+    group().records.push({t,d});return
+   }
+   if(o.type==='response_item'&&p.type==='function_call'){
+    if(inherited)return;
+    if(typeof p.call_id==='string'&&p.call_id.length<256){if(calls.has(p.call_id))return;calls.add(p.call_id)}
+    let key=typeof p.name==='string'&&p.name.length<180&&typeof p.arguments==='string'&&p.arguments.length<=32768?p.name+'\0'+p.arguments:'';
+    chain=key&&prevTool===key&&t>=prevTime&&t-prevTime<=300000?chain+1:1;
+    if(chain>=3)group().repeat.add(t);prevTool=key;prevTime=t;return
+   }
+   if(o.type!=='event_msg'||p.type!=='token_count')return;
+   raw++;
+   let rl=p.rate_limits;
+   let bal=rl?.credits?.balance;
+   if((!rl?.limit_id||rl.limit_id==='codex')&&rl?.credits?.has_credits===true&&['string','number'].includes(typeof bal)&&String(bal).trim()&&Number.isFinite(+bal)&&+bal>=0)balances.set(t,+bal);
+   if(rl&&(!rl.limit_id||rl.limit_id==='codex'))for(let k of ['primary','secondary']){
+    let r=rl[k];if(!r||!Number.isFinite(r.used_percent)||r.used_percent<0||r.used_percent>100||!good(r.window_minutes)||!good(r.resets_at))continue;
+    let q=[t,k==='primary'?1:2,r.window_minutes,r.resets_at,r.used_percent];quotas.set(q.join(':'),q)
+   }
+   if(!p.info)return;
+   let a=vec(p.info.total_token_usage),b=vec(p.info.last_token_usage);
+   if(!a&&!b){flags.invalid++;return}
+   let g=group(),sig=[t,a?.join(','),b?.join(',')].join('/');
+   if(g.seen.has(sig)){flags.duplicate++;return}
+   g.seen.add(sig);if((p.info.total_token_usage??p.info.last_token_usage)?.cached_input_tokens==null)flags.missingCache++;
+   g.snap.push({t,a,b,partial});
+  });progress(f+1,files.length)
+ }
+ let ev=[],rep=[];
+ for(let g of sessions.values()){
+  let prev=null,cache=null,prevAt=0,unanchored=false;
+  for(const v of g.repeat)rep.push(v);
+  if(g.hasRecords){
+   flags.mirror+=g.snap.length;
+   for(let {t,d} of g.records.sort((a,b)=>a.t-b.t)){
+    let pct=d[0]?d[1]/d[0]:0,drop=!!(d[0]>=10000&&cache!==null&&t-prevAt<=600000&&cache-pct>=.4);
+    if(d[0]>=10000){cache=pct;prevAt=t}
+    ev.push([t,...d,drop?1:0,'record'])
+   }
+   continue
+  }
+  for(let {t,a,b,partial} of g.snap.sort((x,y)=>x.t-y.t)){
+   let d,tag='';
+   if(!a){flags.noTotal++;d=b;unanchored=true;tag='last'}
+   else if(!prev||unanchored){
+    if(!partial&&!unanchored&&b&&eq(a,b))d=a;
+    else if(!b&&!partial&&!unanchored){d=a;flags.first++;tag='unanchored'}
+    else{d=b;flags.first++;flags.unattributed+=unanchored?0:Math.max(0,a[3]-(b?.[3]||0));tag='first'}
+    prev=a;unanchored=false;
+   }else{
+    let delta=diff(a,prev);
+    if(eq(a,prev)){flags.flat++;continue}
+    if(!delta.every(good)||delta[1]>delta[0]){flags.backward++;d=b;tag='reset'}
+    else{d=delta;if(b&&!eq(d,b)){flags.jumps++;tag='jump'}}
+    prev=a
+   }
+   if(!d||!d[3]){flags.excluded++;continue}
+   let pct=d[0]?d[1]/d[0]:0,drop=!!(d[0]>=10000&&cache!==null&&t-prevAt<=600000&&cache-pct>=.4);
+   if(d[0]>=10000){cache=pct;prevAt=t}
+   flags.legacy++;ev.push([t,...d,drop?1:0,tag])
+  }
+ }
+ return {files:files.length,lines,raw,sessions:[...sessions.values()].filter(s=>s.snap.length||s.records.length).length,flags,ev:ev.sort((a,b)=>a[0]-b[0]),rep:rep.sort((a,b)=>a-b),q:[...quotas.values()].sort((x,y)=>x[0]-y[0]),bal:[...balances].sort((a,b)=>a[0]-b[0])}
+}
+self.onmessage=async e=>{try{self.postMessage({data:await analyze(e.data,(done,count)=>self.postMessage({done,count}))})}catch{self.postMessage({error:true})}}
+
+</script><script>'use strict';
+const $=id=>document.getElementById(id), text=(id,s)=>$(id).textContent=s, num=n=>n.toLocaleString('en-US'), utc=n=>new Date(n).toISOString(), stamp=t=>new Date(t-new Date(t).getTimezoneOffset()*60000).toISOString().slice(0,19);
+let zh=location.hash==='#zh'||(location.hash!=='#en'&&/^zh/i.test(navigator.language));
+let D,receipt,summary,worker,url,demo=false,range=null,currentPeak,stage='idle',ticket=0;
+const tr=(en,cn)=>zh?cn:en,loc=t=>new Date(t).toLocaleString(zh?'zh-CN':'en-GB',{hour12:false});
+function language(){
+ document.documentElement.lang=zh?'zh-CN':'en';document.querySelectorAll('[data-t]').forEach(el=>el.textContent=el.dataset.t.split('|')[zh?1:0]);
+ text('locale',tr('中文','English'));$('language').value=zh?'zh':'en';if(D)render();else idle(stage);
+}
+function idle(state){
+ stage=state;$('results').hidden=true;$('banner').className='banner';$('wait').hidden=state!=='busy';
+ text('banner',state==='busy'?tr('Reading locally. No file content leaves this page.','正在本地读取，文件内容不会离开本页。'):state==='bad'?tr('No valid usage records. Choose a Codex rollout JSONL, not an auth or chat export file.','没有找到有效记录。请选择 Codex rollout JSONL，不要选择账号或聊天导出。'):state==='error'?tr('Could not read this batch. Check file permissions and use a current Edge, Chrome or Firefox browser.','这批文件无法读取。请检查读取权限，使用新版 Edge、Chrome 或 Firefox。'):tr('No files selected. Choose logs or try the built-in sample.','尚未选择文件。可以导入日志或先查看示例。'))
+}
+function stop(){if(worker)worker.terminate();worker=null;if(url)URL.revokeObjectURL(url);url=null}
+function clear(){ticket++;stop();D=summary=receipt=range=currentPeak=null;$('files').value='';$('range').value='all';$('custom').hidden=true;$('from').value=$('to').value='';$('plot').replaceChildren();for(const id of ['receipt','scope','when','audit','info','signals','cards','axis','copymsg','wait'])text(id,'');idle('idle')}
+function sample(){
+ let a=[],t=Date.parse('2026-12-05T08:10:00Z'),add=(type,payload)=>a.push(JSON.stringify({timestamp:utc(t),type,payload}));
+ add('session_meta',{id:'example'});let it=0,ot=0,ct=0;
+ for(let i=0;i<26;i++){
+  t+=60000;let v=i>=17&&i<=20?48000:12000+1000*(i%5),o=300+11*i,c=Math.floor(v*(i===17?.17:.83));
+  it+=v;ot+=o;ct+=c;let u={input_tokens:v,cached_input_tokens:c,output_tokens:o,total_tokens:v+o};
+  if(i>=15&&i<=18)add('response_item',{type:'function_call',name:'read',arguments:'sample',call_id:'c'+i});
+  add('token_usage_record',{response_id:'sim'+i,thread_id:'example',usage:u});if(i===12)a.push(a.at(-1));
+  add('event_msg',{type:'token_count',info:{last_token_usage:u,total_token_usage:{input_tokens:it,cached_input_tokens:ct,output_tokens:ot,total_tokens:it+ot}},rate_limits:{primary:{window_minutes:300,resets_at:1796472000,used_percent:25+Math.round(i/3)},credits:{has_credits:true,balance:String(20-.2*i)}}});
+ }return [new File([a.join('\n')],'sample.jsonl')]
+}
+function run(files,example=false){
+ if(!files.length)return;clear();demo=example;let tag=ticket;
+ const failure=()=>{if(tag!==ticket)return;stop();idle('error')};idle('busy');
+ try{
+  url=URL.createObjectURL(new Blob([$('core').textContent],{type:'text/javascript'}));worker=new Worker(url);
+  worker.onerror=failure;worker.onmessage=({data:r})=>{
+   if(tag!==ticket)return;
+   if(r.error)return failure();
+   if(!r.data){text('wait',r.done+' / '+r.count);return}
+   stop();$('wait').hidden=true;
+   if(!r.data.ev.length){idle('bad');return}
+   D=r.data;stage='ready';setRange('all');
+  };worker.postMessage(files)
+ }catch{failure()}
+}
+function peak(rows){
+ let sum=0,best=-1,j=0,end=0;
+ rows.forEach((e,i)=>{sum+=e[4];while(e[0]-rows[j][0]>=300000)sum-=rows[j++][4];if(sum>best){best=sum;end=e[0]}});
+ return {end,value:best}
+}
+function setRange(key){
+ if(!D)return;let lo=Math.min(D.ev[0][0],D.bal[0]?.[0]??Infinity,D.q[0]?.[0]??Infinity),hi=Math.max(D.ev.at(-1)[0],D.bal.at(-1)?.[0]??-Infinity,D.q.at(-1)?.[0]??-Infinity);
+ if(key==='peak'){let top=peak(D.ev);hi=top.end;lo=Math.max(lo,hi-299999)}
+ else if(key==='custom'){lo=Date.parse($('from').value);hi=Date.parse($('to').value)+999}
+ else if(key!=='all'){hi=D.ev.at(-1)[0];lo=Math.max(lo,hi-Number(key)*60000+1)}
+ if(!Number.isFinite(lo)||!Number.isFinite(hi)||lo>hi||!D.ev.some(e=>e[0]>=lo&&e[0]<=hi)){
+  $('results').hidden=false;$('banner').className='banner';text('banner',tr('No records in that interval. The previous report is unchanged.','所选时段没有记录，下方保留之前的报告。'));return
+ }
+ $('range').value=key;$('custom').hidden=key!=='custom';range=[lo,hi];$('from').value=stamp(lo);$('to').value=stamp(hi);render()
+}
+function render(){
+ if(!D||!range)return;
+ const [lo,hi]=range,within=t=>t>=lo&&t<=hi,ev=D.ev.filter(r=>within(r[0])),F=D.flags,span=hi-lo+1;
+ let input=0,cached=0,output=0,modern=0,drops=0,bins=Array(32).fill(0);
+ for(let [t,i,c,o,s,d,r] of ev){input+=i;cached+=c;output+=o;drops+=d;if(r==='record')modern++;bins[Math.min(31,Math.floor((t-lo)*32/span))]+=s}
+ if(!Number.isSafeInteger(input+output))return idle('error');
+ const max=peak(ev),repeats=D.rep.filter(within).length,bal=D.bal.filter(v=>within(v[0]));
+ let grouped=new Map();
+ for(const [t,k,m,z,v] of D.q)if(within(t)){
+  let id=[k,m,z].join('/');if(!grouped.has(id))grouped.set(id,{start:t,end:t,kind:k,minutes:m,a:v,b:v});
+  let s=grouped.get(id);s.end=t;s.b=v
+ }
+ let q=[...grouped.values()].filter(v=>v.start<v.end).sort((a,b)=>Math.abs(b.b-b.a)-Math.abs(a.b-a.a))[0];
+ let delta=bal.length>1?Number((bal.at(-1)[1]-bal[0][1]).toFixed(6)):null;
+ let quality=F.invalid+F.oversize+F.anonymous+F.first+F.backward+F.noTotal+F.excluded+F.missingCache+F.conflict+F.jumps;
+ $('results').hidden=false;$('banner').className='banner'+(!demo&&!quality?' ok':'');
+ text('banner',(demo?tr('Sample data · Not your usage. ','演示数据，不是你的账单。 '):tr('Local report ready. ','已完成本地解析。 '))+(quality?tr('Some records need review. See calculation notes.','存在缺失或不连续的记录，见核算说明。'):tr('These are observations, not a bill.','本地记录不等于账单。')));
+ text('when',loc(lo)+' – '+loc(hi)+tr(' · local',' · 本地时间'));
+ text('scope',D.files+tr(' files · ',' 份文件 · ')+D.sessions+tr(' threads in batch · ',' 个线程 · ')+ev.length+tr(' usage events in range',' 条区间计量记录'));
+ const card=(a,b,c)=>'<div class="card"><small>'+a+'</small><strong>'+b+'</strong><small>'+c+'</small></div>';
+ $('cards').innerHTML=card(tr('Total tokens','Token 总量'),num(input+output),tr('Input + output','输入 + 输出'))+card(tr('Uncached input','未缓存输入'),num(input-cached),tr('Cache share ','缓存命中 ')+(input?(100*cached/input).toFixed(1)+'%':'—'))+card(tr('Peak five minutes','最高五分钟'),num(max.value),tr('Rolling token total','滑动窗口合计'))+card(tr('Credit balance change','余额净变化'),delta==null?'—':(delta>0?'+':'')+delta,delta==null?tr('No comparable pair','无可比快照'):tr('Account-wide, not price','账户级，并非费用'));
+ const stat=(a,b,c)=>'<div class="stat"><b>'+a+'</b><b>'+b+'</b><small>'+c+'</small></div>';
+ $('signals').innerHTML=stat(tr('Same quota window','同一额度窗口'),q?q.a+'% → '+q.b+'%':'—',q?q.minutes+tr(' min · largest comparable swing',' 分钟窗 · 首尾差最大的一组'):tr('No comparable readings, not zero usage.','快照不足不等于无消耗。'))+stat(tr('Cache drops','缓存骤降'),drops,tr('Large inputs only. Normal context switches can cause this.','只比较大输入，正常换题也会触发。'))+stat(tr('Repeated tool signals','重复工具信号'),repeats,tr('From the third identical call. This can be polling.','同参数连续第三次起计数，可能是正常轮询。'))+stat(tr('Duplicates / mirrors','重复计量 / 镜像'),num(F.duplicate)+' / '+num(F.mirror),tr('Excluded across the full batch.','按整批统计，以上没有重复累加。'));
+ let top=Math.max(1,...bins);$('plot').replaceChildren();bins.forEach((v,i)=>{
+  const b=document.createElement('button'),s=loc(lo+Math.floor(i*span/32))+' · '+num(v)+' tokens';
+  b.title=s;b.setAttribute('aria-label',s);b.style.height=(100*v/top)+'%';if(v===top)b.className='hot';b.onclick=b.onfocus=()=>text('info',s);$('plot').append(b)
+ });
+ $('axis').replaceChildren(...[lo,hi].map(t=>{let s=document.createElement('span');s.textContent=loc(t);return s}));
+ text('info',tr('Peak window ends at ','最高五分钟结束于 ')+loc(max.end)+' · '+num(max.value)+' tokens');
+ const hidden=$('hide').checked,en=$('language').value==='en',L=(a,b)=>en?a:b,na=L('not observed','未观测到');
+ const first=L('Please review my server-side usage, rate rules and account limits for this interval. Could you explain any difference from these local observations?','请核对这一时段的服务端用量、适用费率及账户限额，说明本地记录和账户读数之间可能的差异。');
+ receipt=[(demo?L('[SYNTHETIC DEMO] ','【模拟示例】'):'')+L('Codex usage review','Codex 用量核对请求'),'',first,'',hidden?L('Dates withheld. I can provide the interval privately.','已隐去具体时间，可另行私下提供。'):utc(lo)+' — '+utc(hi),
+ L('Response records / legacy deltas: ','逐响应 / 旧格式增量：')+modern+' / '+(ev.length-modern),
+ L('Input / cached subset / output: ','输入 / 其中缓存 / 输出：')+[input,cached,output].map(num).join(' / '),
+ L('Total: ','合计：')+num(input+output)+' tokens',
+ L('Peak rolling 5 min: ','最高五分钟：')+num(max.value)+(hidden?'':L(' ending ','，截至 ')+utc(max.end)),
+ L('Cache drops / repeat-tool signals: ','缓存骤降 / 重复工具信号：')+drops+' / '+repeats,
+ L('Comparable quota window: ','可比额度窗口：')+(q?q.minutes+' min · '+q.a+'% → '+q.b+'%'+(hidden?'':' ('+utc(q.start)+' — '+utc(q.end)+')'):na),
+ L('Account credit balance change: ','账户余额净变化：')+(delta==null?na:delta+(hidden?'':' ('+utc(bal[0][0])+' — '+utc(bal.at(-1)[0])+')')),
+ '',L('File-level duplicates / mirrors / quality flags: ','整批重复 / 镜像 / 质量提示：')+[F.duplicate,F.mirror,quality].join(' / '),
+ L('Deduplicated by response ID; cumulative deltas only for legacy threads. Account changes cannot be attributed to a single request. No bill or refund is inferred.','按响应 ID 去重，旧格式线程使用累计差分。不能将账户变化归于某次调用，不据此判定费用或退款。'),'','QuotaSlate · 1.1'].join('\n');
+ summary={format:'quotaslate/1',version:'1.1',demo,datesHidden:hidden,from:hidden?null:utc(lo),to:hidden?null:utc(hi),responses:modern,legacy:ev.length-modern,input,cached,output,total:input+output,peak5min:max.value,peakEnd:hidden?null:utc(max.end),quota:q?{minutes:q.minutes,fromPercent:q.a,toPercent:q.b}:null,balanceDelta:delta,cacheDrops:drops,repeatedTools:repeats,fileCounters:F,request:receipt};
+ text('receipt',receipt);text('copymsg','');
+ const labels=tr(['Invalid','Oversized','Anonymous files','Counter reset','First observation limited','Missing cumulative','Mismatched deltas','Missing cache','ID conflicts','Inherited skipped','Unchanged snapshots','Excluded'],['无效记录','超长行','匿名文件','回退','首条受限','无累计量','差分不符','缺缓存','ID 冲突','剔除继承','重复累计','无有效增量']);
+ text('audit',labels.map((v,i)=>v+': '+F[['invalid','oversize','anonymous','backward','first','noTotal','jumps','missingCache','conflict','inherited','flat','excluded'][i]]).join(' · '));
+}
+function download(ext,s){if(!summary)return;let a=document.createElement('a');a.download=(demo?'DEMO-':'')+'QuotaSlate.'+ext;a.href=URL.createObjectURL(new Blob([s],{type:ext==='json'?'application/json':'text/plain;charset=UTF-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+$('clear').onclick=clear;$('pick').onclick=()=>$('files').click();$('demo').onclick=()=>run(sample(),true);$('files').onchange=e=>{let fs=[...e.target.files];e.target.value='';run(fs)};
+for(let k of ['dragover','dragleave','drop'])$('drop').addEventListener(k,e=>{e.preventDefault();$('drop').classList.toggle('over',k==='dragover');if(k==='drop')run([...e.dataTransfer.files])});
+window.addEventListener('drop',e=>e.preventDefault());window.addEventListener('dragover',e=>e.preventDefault());
+$('locale').onclick=()=>{zh=!zh;language()};$('language').onchange=$('hide').onchange=render;
+$('range').onchange=e=>{let k=e.target.value;$('custom').hidden=k!=='custom';if(k!=='custom')setRange(k)};
+$('apply').onclick=()=>setRange('custom');$('peak').onclick=()=>setRange('peak');
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(receipt);text('copymsg',tr('Copied.','已复制。'))}catch{let x=document.createRange();x.selectNodeContents($('receipt'));let s=getSelection();s.removeAllRanges();s.addRange(x);text('copymsg',tr('Selected. Press Ctrl/Cmd+C.','已选中，请按 Ctrl+C。'))}};
+$('txt').onclick=()=>download('txt',receipt);$('json').onclick=()=>download('json',JSON.stringify(summary,null,2));$('print').onclick=()=>window.print();
+language();run(sample(),true);
+</script></body></html>
